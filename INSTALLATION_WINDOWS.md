@@ -15,8 +15,9 @@ Ce projet utilise des **modules natifs Node.js** qui nécessitent une compilatio
 1. **Installer Docker Desktop pour Windows**
    - Télécharger : https://www.docker.com/products/docker-desktop/
    - Installer et redémarrer
-   - Dans Docker Desktop → Settings → Resources → WSL Integration
-   - Activer l'intégration WSL2
+   - Dans Docker Desktop → Settings → General tab → Use WSL 2 based engine
+   - Select Apply
+   - Now docker commands work from Windows using the new WSL 2 engine.
 
 ### Installation
 

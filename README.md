@@ -11,6 +11,7 @@ Un système complet de formation en ligne pour apprendre les commandes Bash et S
 
 - **Windows (WSL2) :** [INSTALLATION_WINDOWS.md](INSTALLATION_WINDOWS.md) - ⭐ Docker recommandé
 - **Synology (problème connexion) :** [GUIDE_SIMPLE.md](GUIDE_SIMPLE.md)
+- **Quel docker-compose utiliser ?** [QUEL_FICHIER_UTILISER.md](QUEL_FICHIER_UTILISER.md)
 
 ---
 

@@ -1,4 +1,6 @@
-# 🔧 Guide Simple - Correction du problème de connexion
+# 🔧 Guide Simple - Correction du problème de connexion (Synology)
+
+> **Note :** Ce guide est uniquement pour le **NAS Synology** avec le problème de connexion. Pour une installation standard (Windows/Mac/Linux), utilisez simplement `docker-compose.yml`.
 
 ## Le problème
 
