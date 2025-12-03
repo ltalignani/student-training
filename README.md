@@ -1,118 +1,118 @@
-# Formation Bash & SLURM - Système d'Apprentissage Interactif
+# Bash & SLURM Training - Interactive Learning System
 
-Un système complet de formation en ligne pour apprendre les commandes Bash et SLURM, spécialement conçu pour les étudiants devant utiliser des clusters de calcul haute performance (HPC).
+A complete online training system to learn Bash and SLURM commands, specially designed for students who need to use High Performance Computing (HPC) clusters.
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Node](https://img.shields.io/badge/node-%3E%3D14.0.0-brightgreen.svg)
 
 ---
 
-## 🚨 Guides d'installation
+## 🚨 Installation Guides
 
-- **Français :** [README.md](README.md) | **English:** [README_EN.md](README_EN.md)
-- **Windows (WSL2) :** [INSTALLATION_WINDOWS.md](INSTALLATION_WINDOWS.md) - ⭐ Docker recommandé
-- **Synology (problème connexion) :** [GUIDE_SIMPLE.md](GUIDE_SIMPLE.md)
-- **Quel docker-compose utiliser ?** [QUEL_FICHIER_UTILISER.md](QUEL_FICHIER_UTILISER.md)
+- **Français:** [README.md](README.md) | **English:** [README_EN.md](README_EN.md)
+- **Windows (WSL2):** [INSTALLATION_WINDOWS_EN.md](INSTALLATION_WINDOWS_EN.md) - ⭐ Docker recommended
+- **Synology (connection issue):** [GUIDE_SIMPLE_EN.md](GUIDE_SIMPLE_EN.md)
+- **Which docker-compose to use?** [WHICH_FILE_TO_USE.md](WHICH_FILE_TO_USE.md)
 
 ---
 
-## 📋 Caractéristiques
+## 📋 Features
 
-### Terminal Interactif
-- Terminal bash complet intégré dans le navigateur
-- Environnement sandboxé et sécurisé pour chaque utilisateur
-- Support de toutes les commandes bash standard
+### Interactive Terminal
+- Complete bash terminal integrated in the browser
+- Sandboxed and secure environment for each user
+- Support for all standard bash commands
 
-### Programme Structuré sur 8 Semaines
-- **Semaine 1** : Introduction à Bash - Navigation et commandes de base
-- **Semaine 2** : Manipulation de fichiers - Copie, déplacement, permissions
-- **Semaine 3** : Redirections et Pipes - Combinaison de commandes
-- **Semaine 4** : Scripts Bash - Variables, conditions, boucles
-- **Semaine 5** : Introduction à SLURM - Gestionnaire de charge HPC
-- **Semaine 6** : Soumission de Jobs SLURM - Ressources et job arrays
-- **Semaine 7** : SLURM Avancé - Dépendances et optimisation
-- **Semaine 8** : Bonnes Pratiques - Projet final complet
+### 8-Week Structured Program
+- **Week 1**: Introduction to Bash - Navigation and basic commands
+- **Week 2**: File Manipulation - Copy, move, permissions
+- **Week 3**: Redirections and Pipes - Command combinations
+- **Week 4**: Bash Scripts - Variables, conditions, loops
+- **Week 5**: Introduction to SLURM - HPC workload manager
+- **Week 6**: SLURM Job Submission - Resources and job arrays
+- **Week 7**: Advanced SLURM - Dependencies and optimization
+- **Week 8**: Best Practices - Complete final project
 
-### 240 Exercices Interactifs
-- **30 exercices par semaine** (6 exercices/jour × 5 jours)
-- Validation automatique des réponses avec regex strictes
-- Système de points et de progression
-- Indices disponibles pour chaque exercice
-- Possibilité de refaire les exercices à volonté
-- Support bilingue (Français/English)
+### 240 Interactive Exercises
+- **30 exercises per week** (6 exercises/day × 5 days)
+- Automatic answer validation with strict regex
+- Points and progression system
+- Hints available for each exercise
+- Possibility to retry exercises indefinitely
+- Bilingual support (French/English)
 
-### Suivi de Progression
-- Dashboard étudiant avec statistiques détaillées
-- Progression par semaine visualisée
-- Historique des tentatives conservé
-- Points et taux de complétion
+### Progress Tracking
+- Student dashboard with detailed statistics
+- Week-by-week progression visualization
+- Preserved attempt history
+- Points and completion rate
 
-### Interface Instructeur
-- Vue d'ensemble de tous les étudiants
-- Progression individuelle détaillée
-- Statistiques de la classe
-- Export des données de progression
+### Instructor Interface
+- Overview of all students
+- Detailed individual progress
+- Class statistics
+- Progress data export
 
-### Authentification LDAP
-- Support authentification via serveur LDAP (Synology NAS)
-- Gestion automatique des rôles basée sur groupes LDAP
-- Synchronisation des informations utilisateur
-- Fallback vers authentification locale si LDAP indisponible
+### LDAP Authentication
+- Authentication support via LDAP server (Synology NAS)
+- Automatic role management based on LDAP groups
+- User information synchronization
+- Fallback to local authentication if LDAP unavailable
 
-## 🚀 Installation Rapide
+## 🚀 Quick Installation
 
-### Option 1: Installation Locale (Développement)
+### Option 1: Local Installation (Development)
 
-**Prérequis**:
-- Node.js 14 ou supérieur
-- npm (inclus avec Node.js)
-- Bash (Linux/macOS ou WSL2 sur Windows)
+**Prerequisites**:
+- Node.js 14 or higher
+- npm (included with Node.js)
+- Bash (Linux/macOS or WSL2 on Windows)
 
 ```bash
-git clone <url-du-depot>
+git clone <repository-url>
 cd student-training
 chmod +x scripts/setup.sh
 ./scripts/setup.sh
 npm start
 ```
 
-Accédez à l'application : `http://localhost:3000`
+Access the application: `http://localhost:3000`
 
-### Option 2: Déploiement Synology NAS (Production)
+### Option 2: Synology NAS Deployment (Production)
 
-**Recommandé pour déploiement MIVEGEC** 🎯
+**Recommended for MIVEGEC deployment** 🎯
 
-**Prérequis**:
-- Synology NAS avec DSM 7.x
-- Container Manager installé
-- Nom de domaine configuré : student-training.net.mivegec.fr
+**Prerequisites**:
+- Synology NAS with DSM 7.x
+- Container Manager installed
+- Configured domain name: student-training.net.mivegec.fr
 
-**Installation rapide (5 minutes)** :
+**Quick installation (5 minutes)**:
 
-1. **Transférer les fichiers** sur le NAS : `/volume1/docker/student-training/`
-2. **Créer `.env`** (copier `.env.example` et générer SESSION_SECRET)
-3. **Container Manager** → Créer projet → Pointer vers `/docker/student-training/`
-4. **Reverse Proxy** → Créer règle HTTPS (activer WebSocket !)
-5. **Tester** : https://student-training.net.mivegec.fr
+1. **Transfer files** to NAS: `/volume1/docker/student-training/`
+2. **Create `.env`** (copy `.env.example` and generate SESSION_SECRET)
+3. **Container Manager** → Create project → Point to `/docker/student-training/`
+4. **Reverse Proxy** → Create HTTPS rule (enable WebSocket!)
+5. **Test**: https://student-training.net.mivegec.fr
 
-**Documentation** :
-- 📘 [SYNOLOGY_QUICKSTART.md](SYNOLOGY_QUICKSTART.md) - Guide rapide 5 minutes
-- 📚 [SYNOLOGY_DEPLOYMENT.md](SYNOLOGY_DEPLOYMENT.md) - Guide complet détaillé
+**Documentation**:
+- 📘 [SYNOLOGY_QUICKSTART.md](SYNOLOGY_QUICKSTART.md) - 5-minute quick guide
+- 📚 [SYNOLOGY_DEPLOYMENT.md](SYNOLOGY_DEPLOYMENT.md) - Complete detailed guide
 
-### Option 3: Déploiement Docker Standard (Serveur Linux)
+### Option 3: Standard Docker Deployment (Linux Server)
 
-**Prérequis**:
-- Docker et Docker Compose installés
-- Serveur Linux (Ubuntu, Debian, CentOS, etc.)
+**Prerequisites**:
+- Docker and Docker Compose installed
+- Linux server (Ubuntu, Debian, CentOS, etc.)
 
 ```bash
-git clone <url-du-depot>
+git clone <repository-url>
 cd student-training
 
 # Build (3-5 minutes)
 docker build -t bash-training .
 
-# Ou avec docker-compose
+# Or with docker-compose
 docker-compose up -d
 ```
 
@@ -120,266 +120,181 @@ docker-compose up -d
 
 ### Documentation
 
-Pour plus de détails, consultez [DOCUMENTATION.md](DOCUMENTATION.md)
+For more details, see [DOCUMENTATION.md](DOCUMENTATION.md)
 
-## 📖 Utilisation
+## 📖 Usage
 
-### Pour les Étudiants
+### For Students
 
-1. **Inscription**
-   - Accédez à `http://localhost:3000`
-   - Créez un compte avec nom d'utilisateur, email et mot de passe
-   - Connectez-vous
+1. **Registration**
+   - Go to `http://localhost:3000`
+   - Create an account with username, email and password
+   - Log in
 
 2. **Navigation**
-   - Parcourez les 8 semaines de contenu
-   - Lisez les explications théoriques
-   - Travaillez sur les exercices interactifs
+   - Browse through 8 weeks of content
+   - Read theoretical explanations
+   - Work on interactive exercises
 
-3. **Exercices**
-   - Lisez attentivement les instructions
-   - Utilisez le terminal interactif pour pratiquer
-   - Validez votre réponse
-   - Consultez les indices si nécessaire
-   - Recommencez jusqu'à réussir
+3. **Exercises**
+   - Read instructions carefully
+   - Use interactive terminal to practice
+   - Validate your answer
+   - Check hints if needed
+   - Retry until success
 
-4. **Progression**
-   - Suivez votre progression globale dans la barre latérale
-   - Visualisez vos points et exercices complétés
-   - Déverrouillez les semaines progressivement
+4. **Progress**
+   - Track your overall progress in the sidebar
+   - View your points and completed exercises
+   - Unlock weeks progressively
 
-### Pour les Instructeurs
+### For Instructors
 
-1. **Accès au Dashboard**
-   - Créez un compte normalement
-   - Demandez à l'administrateur système de changer votre rôle en "admin"
-   - Accédez à `http://localhost:3000/admin.html`
+1. **Dashboard Access**
+   - Create account normally
+   - Ask system administrator to change your role to "admin"
+   - Access `http://localhost:3000/admin.html`
 
-2. **Fonctionnalités**
-   - Vue d'ensemble de tous les étudiants
-   - Statistiques de la classe
-   - Progression individuelle détaillée par étudiant
-   - Identification des étudiants en difficulté
+2. **Features**
+   - Overview of all students
+   - Class statistics
+   - Detailed individual progress per student
+   - Identify struggling students
 
 ## 🏗️ Architecture
 
 ### Backend
-- **Node.js/Express** - Serveur web et API REST
-- **SQLite** - Base de données (facile à déployer)
-- **node-pty** - Émulation de terminal
-- **WebSocket** - Communication temps réel avec le terminal
-- **bcrypt** - Hachage sécurisé des mots de passe
+- **Node.js/Express** - Web server and REST API
+- **SQLite** - Database (easy to deploy)
+- **node-pty** - Terminal emulation
+- **WebSocket** - Real-time terminal communication
+- **bcrypt** - Secure password hashing
 
 ### Frontend
-- **Vanilla JavaScript** - Pas de framework lourd
-- **xterm.js** - Émulateur de terminal dans le navigateur
-- **CSS3** - Interface moderne et responsive
+- **Vanilla JavaScript** - No heavy framework
+- **xterm.js** - Terminal emulator in browser
+- **CSS3** - Modern and responsive interface
 
-### Base de Données
+### Database
 
-Tables principales :
-- `users` - Comptes utilisateurs
-- `weeks` - Contenu pédagogique des 8 semaines
-- `exercises` - 96 exercices avec validation
-- `user_progress` - Suivi de la progression
-- `attempt_history` - Historique des tentatives
+Main tables:
+- `users` - User accounts
+- `weeks` - Educational content for 8 weeks
+- `exercises` - 96 exercises with validation
+- `user_progress` - Progress tracking
+- `attempt_history` - Attempt history
 
-## 📁 Structure du Projet
+## 🔒 Security
 
-```
-student-training/
-├── server.js                 # Serveur Express principal
-├── package.json              # Dépendances npm
-├── database/
-│   ├── db.js                # Classe de gestion de la BDD
-│   └── training.db          # Base de données SQLite
-├── scripts/
-│   ├── setup.sh             # Script d'installation
-│   ├── seed-exercises.js    # Chargement exercices 1-3
-│   ├── seed-advanced-exercises.js  # Exercices 4-8
-│   ├── add-30-exercises-per-week.js  # Nouveaux exercices (30/semaine)
-│   └── initialize-exercise-files.js  # Initialisation auto fichiers
-├── public/
-│   ├── index.html           # Interface étudiante
-│   ├── admin.html           # Dashboard instructeur
-│   ├── css/
-│   │   └── style.css        # Styles
-│   └── js/
-│       ├── app.js           # Application frontend
-│       └── i18n.js          # Système de traduction FR/EN
-├── user_terminals/          # Environnements utilisateurs
-├── docs/                    # Documentation complète (15 fichiers)
-└── logs/                    # Historique du développement (19 fichiers)
-```
+### Sandboxed Environment
+- Each user has their own isolated directory
+- Terminals are restricted to user directories
+- No access to main file system
 
-## 🎯 Exemples d'Exercices
+### Authentication
+- Passwords hashed with bcrypt
+- Secure sessions with express-session
+- Built-in CSRF protection
 
-### Semaine 1 - Exercice Basique
-```
-Titre: Où suis-je?
-Description: Affichez votre répertoire de travail actuel
-Commande attendue: pwd
-Points: 10
-Difficulté: Facile
-```
+### Production Recommendations
+1. Use HTTPS (TLS/SSL)
+2. Configure reverse proxy (nginx)
+3. Change session secret
+4. Limit resources per user
+5. Configure regular backups
 
-### Semaine 4 - Script Bash
-```
-Titre: Boucle for simple
-Description: Créez une boucle qui affiche les nombres de 1 à 5
-Commande: for i in {1..5}; do echo $i; done
-Points: 20
-Difficulté: Moyenne
-```
+## 🧪 Validation System
 
-### Semaine 6 - SLURM Job Array
-```
-Titre: Job array simple
-Description: Créez un job array avec 10 instances
-Directive: #SBATCH --array=1-10
-Points: 25
-Difficulté: Difficile
-```
+The system supports several validation types:
 
-## 🔒 Sécurité
+1. **Command validation** - Checks exact command typed
+2. **Output validation** - Checks result in terminal
+3. **File validation** - Checks file existence/content
+4. **Regex validation** - Flexible validation via regular expressions
 
-### Environnement Sandboxé
-- Chaque utilisateur a son propre répertoire isolé
-- Les terminaux sont restreints aux répertoires utilisateurs
-- Pas d'accès au système de fichiers principal
+## 📊 Statistics
 
-### Authentification
-- Mots de passe hachés avec bcrypt
-- Sessions sécurisées avec express-session
-- Protection CSRF intégrée
-
-### Recommandations Production
-1. Utilisez HTTPS (TLS/SSL)
-2. Configurez un reverse proxy (nginx)
-3. Changez le secret de session
-4. Limitez les ressources par utilisateur
-5. Configurez des sauvegardes régulières
-
-## 🧪 Système de Validation
-
-Le système supporte plusieurs types de validation :
-
-1. **Validation de commande** - Vérifie la commande exacte tapée
-2. **Validation de sortie** - Vérifie le résultat dans le terminal
-3. **Validation de fichier** - Vérifie l'existence/contenu de fichiers
-4. **Validation regex** - Validation flexible par expressions régulières
-
-## 📊 Statistiques
-
-- **8 semaines** de contenu pédagogique
-- **240 exercices** interactifs (30 par semaine)
-  - Semaines 1-3: 90 exercices (30/semaine)
-  - Semaines 4-8: 60 exercices (12/semaine - en cours de développement)
-- **3 niveaux** de difficulté (facile, moyen, difficile)
-- **6 exercices/jour** × 5 jours de formation
-- Support **bilingue** (Français/English)
-- Support de **multiples étudiants** simultanés
-- **Initialisation automatique** des fichiers requis par exercice
+- **8 weeks** of educational content
+- **240 interactive exercises** (30 per week)
+  - Weeks 1-3: 90 exercises (30/week)
+  - Weeks 4-8: 60 exercises (12/week - under development)
+- **3 difficulty levels** (easy, medium, hard)
+- **6 exercises/day** × 5 training days
+- **Bilingual** support (French/English)
+- **Multiple simultaneous students** support
+- **Automatic initialization** of required files per exercise
 
 ## 🤝 Contribution
 
-Les contributions sont les bienvenues ! Pour contribuer :
+Contributions are welcome! To contribute:
 
-1. Fork le projet
-2. Créez une branche (`git checkout -b feature/AmazingFeature`)
-3. Committez vos changements (`git commit -m 'Add AmazingFeature'`)
-4. Push vers la branche (`git push origin feature/AmazingFeature`)
-5. Ouvrez une Pull Request
+1. Fork the project
+2. Create a branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add AmazingFeature'`)
+4. Push to branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
 
-### Ajout d'Exercices
+## 🐛 Troubleshooting
 
-Pour ajouter de nouveaux exercices, modifiez les fichiers dans `scripts/` :
-- `seed-exercises.js` pour les semaines 1-3 (base: 12 ex/semaine)
-- `add-30-exercises-per-week.js` pour les nouveaux exercices (semaine 1)
-- `add-weeks-2-3.js` pour les nouveaux exercices (semaines 2-3)
-- `seed-advanced-exercises.js` pour les semaines 4-8
+### Terminal not displaying
+- Check that node-pty is properly installed
+- On some systems: `npm rebuild node-pty`
 
-Format d'un exercice :
-```javascript
-{
-  week_number: 1,
-  exercise_number: 1,
-  title: "Titre de l'exercice",
-  description: "Description courte",
-  instructions: "<p>Instructions HTML</p>",
-  hints: "Indice pour aider l'étudiant",
-  validation_type: "command", // ou "output", "file_exists", etc.
-  validation_data: JSON.stringify({
-    expected_command: "pwd",
-    alternatives: ["pwd "]
-  }),
-  points: 10,
-  difficulty: "easy" // "easy", "medium", "hard"
-}
-```
+### node-pty compilation errors
+- Install build tools:
+  - Ubuntu/Debian: `sudo apt-get install build-essential python3`
+  - macOS: `xcode-select --install`
 
-## 🐛 Résolution de Problèmes
-
-### Le terminal ne s'affiche pas
-- Vérifiez que node-pty est correctement installé
-- Sur certains systèmes : `npm rebuild node-pty`
-
-### Erreurs de compilation node-pty
-- Installez les outils de build :
-  - Ubuntu/Debian : `sudo apt-get install build-essential python3`
-  - macOS : `xcode-select --install`
-
-### Base de données corrompue
+### Corrupted database
 ```bash
 rm database/training.db
 node scripts/seed-exercises.js
 node scripts/seed-advanced-exercises.js
 ```
 
-Consultez [DOCUMENTATION.md](DOCUMENTATION.md) et le répertoire [docs/](docs/) pour plus de détails.
+See [DOCUMENTATION.md](DOCUMENTATION.md) and [docs/](docs/) directory for more details.
 
-## 📝 Licence
+## 📝 License
 
-Ce projet est sous licence MIT. Voir le fichier `LICENSE` pour plus de détails.
+This project is under MIT license. See `LICENSE` file for details.
 
-## 👥 Auteurs
+## 👥 Authors
 
-Développé pour faciliter l'apprentissage des commandes Bash et SLURM pour les étudiants en calcul haute performance.
+Developed to facilitate learning of Bash and SLURM commands for High Performance Computing students.
 
-## 🙏 Remerciements
+## 🙏 Acknowledgments
 
-- [xterm.js](https://xtermjs.org/) - Émulateur de terminal
-- [node-pty](https://github.com/microsoft/node-pty) - Interface PTY pour Node.js
-- [Express](https://expressjs.com/) - Framework web
-- [SQLite](https://www.sqlite.org/) - Base de données
+- [xterm.js](https://xtermjs.org/) - Terminal emulator
+- [node-pty](https://github.com/microsoft/node-pty) - PTY interface for Node.js
+- [Express](https://expressjs.com/) - Web framework
+- [SQLite](https://www.sqlite.org/) - Database
 
 ## 📮 Support
 
-Pour obtenir de l'aide :
-- Consultez [DOCUMENTATION.md](DOCUMENTATION.md) pour la documentation complète
-- Consultez le répertoire [docs/](docs/) pour les guides détaillés
-- Consultez le répertoire [logs/](logs/) pour l'historique du développement
-- Créez une issue sur GitHub si nécessaire
+For help:
+- See [DOCUMENTATION.md](DOCUMENTATION.md) for complete documentation
+- See [docs/](docs/) directory for detailed guides
+- Create an issue on GitHub if needed
 
 ## 🗺️ Roadmap
 
-Fonctionnalités implémentées :
-- [x] Support multilingue (FR/EN) ✅
-- [x] Docker container pour déploiement ✅
-- [x] Export des progressions (JSON/CSV/HTML) ✅
-- [x] 30 exercices par semaine (vs 12) ✅
-- [x] Initialisation automatique des fichiers ✅
-- [x] Validations strictes avec regex ✅
+Implemented features:
+- [x] Multilingual support (FR/EN) ✅
+- [x] Docker container for deployment ✅
+- [x] Progress export (JSON/CSV/HTML) ✅
+- [x] 30 exercises per week (vs 12) ✅
+- [x] Automatic file initialization ✅
+- [x] Strict validations with regex ✅
 
-Fonctionnalités futures envisagées :
-- [ ] Étendre à 30 exercices/semaine pour semaines 4-8
-- [ ] Système de badges et récompenses
-- [ ] Mode compétition/classement
-- [ ] Exercices avec SLURM réel (connexion à un vrai cluster)
-- [ ] Tests automatisés
-- [ ] Exercices personnalisés par l'instructeur
-- [ ] Intégration LMS (Moodle, Canvas)
+Future features considered:
+- [ ] Extend to 30 exercises/week for weeks 4-8
+- [ ] Badge and reward system
+- [ ] Competition/leaderboard mode
+- [ ] Exercises with real SLURM (connection to real cluster)
+- [ ] Automated tests
+- [ ] Custom exercises by instructor
+- [ ] LMS integration (Moodle, Canvas)
 
 ---
 
-**Note** : Ce système est conçu pour l'apprentissage. Pour utiliser SLURM en production, connectez-vous à un vrai cluster HPC.
+**Note**: This system is designed for learning. To use SLURM in production, connect to a real HPC cluster.
