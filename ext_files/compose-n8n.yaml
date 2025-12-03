@@ -1,0 +1,50 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: n8n-postgresql
+    hostname: n8n-postgresql
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-d", "2025_n8n", "-U", "2025_n8n_user"]
+      timeout: 60s
+      interval: 5s
+      retries: 3
+    restart: always
+    environment:
+      POSTGRES_DB: 2025_n8n
+      POSTGRES_USER: 2025_n8n_user
+      POSTGRES_PASSWORD: MotDePasseSecure-2025
+      TZ: Europe/Paris
+    volumes:
+      - /volume1/docker/n8n/postgresql:/var/lib/postgresql/data:rw    
+  n8n:
+    image: docker.n8n.io/n8nio/n8n
+    container_name: n8n
+    security_opt:
+      - no-new-privileges:true    
+    restart: always
+    ports:
+      - "5678:5678"
+    environment:
+      N8N_HOST: n8n.net.mivegec.fr
+      N8N_PORT: 5678
+      N8N_PROTOCOL: https
+      N8N_SECURE_COOKIE: true
+      N8N_RUNNERS_ENABLED: true
+      NODE_ENV: production
+      WEBHOOK_URL: https://n8n.net.mivegec.fr:443
+      GENERIC_TIMEZONE: Europe/Paris
+      TZ: Europe/Paris
+      DB_TYPE: postgresdb
+      DB_POSTGRESDB_HOST: n8n-postgresql
+      DB_POSTGRESDB_DATABASE: 2025_n8n
+      DB_POSTGRESDB_PORT: 5432
+      DB_POSTGRESDB_USER: 2025_n8n_user
+      DB_POSTGRESDB_PASSWORD: MotDePasseSecure-2025
+    volumes:
+      - /volume1/docker/n8n/data:/home/node/.n8n:rw
+      - /volume1/docker/n8n/files:/files:rw
+    depends_on:
+      postgres:
+        condition: service_healthy

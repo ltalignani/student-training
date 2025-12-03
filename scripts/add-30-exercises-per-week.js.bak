@@ -1,0 +1,323 @@
+#!/usr/bin/env node
+
+/**
+ * Ajoute 18 nouveaux exercices par semaine pour atteindre 30 total
+ * Structure: 6 exercices/jour × 5 jours
+ *
+ * Semaines concernées: 1, 2, 3
+ * Total à créer: 54 nouveaux exercices
+ */
+
+const sqlite3 = require('sqlite3').verbose();
+const path = require('path');
+
+const dbPath = path.join(__dirname, '../database/training.db');
+const db = new sqlite3.Database(dbPath);
+
+console.log('🚀 Ajout de 18 nouveaux exercices par semaine (30 total)');
+console.log('================================================\n');
+
+// SEMAINE 1: Introduction à Bash (18 nouveaux + 12 existants = 30 total)
+const week1NewExercises = [
+  // JOUR 1 (Ex 13-18) - 6 exercices: 5 easy, 1 medium
+  {
+    week: 1, num: 13,
+    title: "Afficher le chemin physique",
+    title_en: "Display physical path",
+    desc: "Utilisez pwd avec l'option -P",
+    desc_en: "Use pwd with -P option",
+    instructions: "<p>La commande <code>pwd -P</code> affiche le chemin physique réel, sans liens symboliques.</p><p>Tapez <code>pwd -P</code></p>",
+    instructions_en: "<p>The <code>pwd -P</code> command displays the real physical path, without symbolic links.</p><p>Type <code>pwd -P</code></p>",
+    hints: "L'option -P signifie 'physical'",
+    hints_en: "-P option means 'physical'",
+    type: "regex",
+    data: JSON.stringify({ pattern: "pwd\\s+-P", flags: "i" }),
+    points: 10, diff: "easy"
+  },
+  {
+    week: 1, num: 14,
+    title: "Lister en une colonne",
+    title_en: "List in single column",
+    desc: "Affichez les fichiers en une seule colonne avec ls -1",
+    desc_en: "Display files in single column with ls -1",
+    instructions: "<p>L'option <code>-1</code> (chiffre un) affiche un fichier par ligne.</p><p>Utilisez <code>ls -1</code></p>",
+    instructions_en: "<p>The <code>-1</code> option (number one) displays one file per line.</p><p>Use <code>ls -1</code></p>",
+    hints: "C'est le chiffre 1, pas la lettre l",
+    hints_en: "It's the number 1, not the letter l",
+    type: "regex",
+    data: JSON.stringify({ pattern: "ls\\s+-1", flags: "i" }),
+    points: 10, diff: "easy"
+  },
+  {
+    week: 1, num: 15,
+    title: "Créer avec chemin absolu",
+    title_en: "Create with absolute path",
+    desc: "Créez le répertoire ~/work",
+    desc_en: "Create ~/work directory",
+    instructions: "<p>Créez le répertoire <code>work</code> dans votre répertoire personnel.</p><p>Utilisez <code>mkdir ~/work</code></p>",
+    instructions_en: "<p>Create the <code>work</code> directory in your home directory.</p><p>Use <code>mkdir ~/work</code></p>",
+    hints: "~ représente votre répertoire personnel",
+    hints_en: "~ represents your home directory",
+    type: "regex",
+    data: JSON.stringify({ pattern: "mkdir\\s+~/work", flags: "i" }),
+    points: 10, diff: "easy"
+  },
+  {
+    week: 1, num: 16,
+    title: "Navigation chemin absolu",
+    title_en: "Navigate absolute path",
+    desc: "Allez dans /tmp avec un chemin absolu",
+    desc_en: "Go to /tmp with absolute path",
+    instructions: "<p>Utilisez <code>cd /tmp</code> pour naviguer vers /tmp avec un chemin absolu.</p>",
+    instructions_en: "<p>Use <code>cd /tmp</code> to navigate to /tmp with absolute path.</p>",
+    hints: "Un chemin absolu commence par /",
+    hints_en: "An absolute path starts with /",
+    type: "regex",
+    data: JSON.stringify({ pattern: "cd\\s+/tmp", flags: "i" }),
+    points: 10, diff: "easy"
+  },
+  {
+    week: 1, num: 17,
+    title: "Créer fichier Markdown",
+    title_en: "Create Markdown file",
+    desc: "Créez le fichier notes.md",
+    desc_en: "Create notes.md file",
+    instructions: "<p>Utilisez <code>touch notes.md</code> pour créer un fichier Markdown vide.</p>",
+    instructions_en: "<p>Use <code>touch notes.md</code> to create an empty Markdown file.</p>",
+    hints: ".md est l'extension pour Markdown",
+    hints_en: ".md is the extension for Markdown",
+    type: "regex",
+    data: JSON.stringify({ pattern: "touch\\s+notes\\.md", flags: "i" }),
+    points: 10, diff: "easy"
+  },
+  {
+    week: 1, num: 18,
+    title: "Echo avec guillemets",
+    title_en: "Echo with quotes",
+    desc: "Affichez 'Bonjour Bash'",
+    desc_en: "Display 'Hello Bash'",
+    instructions: "<p>Utilisez <code>echo \"Bonjour Bash\"</code> pour afficher du texte avec espaces.</p>",
+    instructions_en: "<p>Use <code>echo \"Hello Bash\"</code> to display text with spaces.</p>",
+    hints: "Les guillemets permettent les espaces",
+    hints_en: "Quotes allow spaces",
+    type: "output",
+    data: JSON.stringify({ expected_output: "Bonjour Bash" }),
+    points: 15, diff: "medium"
+  },
+
+  // JOUR 2 (Ex 19-24) - 6 exercices: 4 easy, 2 medium
+  {
+    week: 1, num: 19,
+    title: "Trier par date de modification",
+    title_en: "Sort by modification date",
+    desc: "Listez les fichiers triés par date avec ls -lt",
+    desc_en: "List files sorted by date with ls -lt",
+    instructions: "<p>L'option <code>-t</code> trie par date (time).</p><p>Combinez avec <code>-l</code>: <code>ls -lt</code></p>",
+    instructions_en: "<p>The <code>-t</code> option sorts by date (time).</p><p>Combine with <code>-l</code>: <code>ls -lt</code></p>",
+    hints: "-t pour time (temps)",
+    hints_en: "-t for time",
+    type: "regex",
+    data: JSON.stringify({ pattern: "ls\\s+-[^\\s]*[lt][^\\s]*[lt]", flags: "i" }),
+    points: 15, diff: "easy"
+  },
+  {
+    week: 1, num: 20,
+    title: "Trier par taille",
+    title_en: "Sort by size",
+    desc: "Listez les fichiers triés par taille avec ls -lS",
+    desc_en: "List files sorted by size with ls -lS",
+    instructions: "<p>L'option <code>-S</code> (majuscule) trie par taille (Size).</p><p>Utilisez <code>ls -lS</code></p>",
+    instructions_en: "<p>The <code>-S</code> option (uppercase) sorts by size.</p><p>Use <code>ls -lS</code></p>",
+    hints: "S majuscule pour Size",
+    hints_en: "Uppercase S for Size",
+    type: "regex",
+    data: JSON.stringify({ pattern: "ls\\s+-[^\\s]*[lS][^\\s]*[lS]", flags: "" }),
+    points: 15, diff: "easy"
+  },
+  {
+    week: 1, num: 21,
+    title: "Listing récursif",
+    title_en: "Recursive listing",
+    desc: "Affichez tous les fichiers récursivement avec ls -R",
+    desc_en: "Display all files recursively with ls -R",
+    instructions: "<p>L'option <code>-R</code> (majuscule) liste récursivement tous les sous-répertoires.</p><p>Tapez <code>ls -R</code></p>",
+    instructions_en: "<p>The <code>-R</code> option (uppercase) lists all subdirectories recursively.</p><p>Type <code>ls -R</code></p>",
+    hints: "R majuscule pour Recursive",
+    hints_en: "Uppercase R for Recursive",
+    type: "regex",
+    data: JSON.stringify({ pattern: "ls\\s+-[^\\s]*R", flags: "" }),
+    points: 20, diff: "medium"
+  },
+  {
+    week: 1, num: 22,
+    title: "Chemin relatif avec cd",
+    title_en: "Relative path with cd",
+    desc: "Naviguez avec un chemin relatif complexe",
+    desc_en: "Navigate with complex relative path",
+    instructions: "<p>Utilisez <code>cd ..</code> pour remonter, puis descendez dans un autre répertoire.</p><p>Exemple: <code>cd ../tmp</code></p>",
+    instructions_en: "<p>Use <code>cd ..</code> to go up, then down into another directory.</p><p>Example: <code>cd ../tmp</code></p>",
+    hints: "../ monte d'un niveau",
+    hints_en: "../ goes up one level",
+    type: "regex",
+    data: JSON.stringify({ pattern: "cd\\s+\\.\\./", flags: "i" }),
+    points: 15, diff: "easy"
+  },
+  {
+    week: 1, num: 23,
+    title: "Répertoire précédent",
+    title_en: "Previous directory",
+    desc: "Retournez au répertoire précédent avec cd -",
+    desc_en: "Return to previous directory with cd -",
+    instructions: "<p>La commande <code>cd -</code> vous ramène au répertoire où vous étiez précédemment.</p>",
+    instructions_en: "<p>The command <code>cd -</code> brings you back to your previous directory.</p>",
+    hints: "Le tiret - signifie précédent",
+    hints_en: "The dash - means previous",
+    type: "regex",
+    data: JSON.stringify({ pattern: "cd\\s+-\\s*$", flags: "i" }),
+    points: 20, diff: "medium"
+  },
+  {
+    week: 1, num: 24,
+    title: "Créer plusieurs fichiers",
+    title_en: "Create multiple files",
+    desc: "Créez test1.txt, test2.txt et test3.txt en une commande",
+    desc_en: "Create test1.txt, test2.txt and test3.txt in one command",
+    instructions: "<p>Utilisez <code>touch test1.txt test2.txt test3.txt</code></p><p>Les noms sont séparés par des espaces.</p>",
+    instructions_en: "<p>Use <code>touch test1.txt test2.txt test3.txt</code></p><p>Names are separated by spaces.</p>",
+    hints: "touch accepte plusieurs fichiers",
+    hints_en: "touch accepts multiple files",
+    type: "regex",
+    data: JSON.stringify({ pattern: "touch\\s+test1\\.txt\\s+test2\\.txt\\s+test3\\.txt", flags: "i" }),
+    points: 15, diff: "easy"
+  },
+
+  // JOUR 3 (Ex 25-30) - 6 exercices: 3 easy, 3 medium
+  {
+    week: 1, num: 25,
+    title: "Tailles lisibles",
+    title_en: "Human readable sizes",
+    desc: "Affichez les tailles en format lisible avec ls -lh",
+    desc_en: "Display sizes in human readable format with ls -lh",
+    instructions: "<p>L'option <code>-h</code> affiche les tailles en Ko, Mo, Go.</p><p>Utilisez <code>ls -lh</code></p>",
+    instructions_en: "<p>The <code>-h</code> option displays sizes in KB, MB, GB.</p><p>Use <code>ls -lh</code></p>",
+    hints: "-h pour human-readable",
+    hints_en: "-h for human-readable",
+    type: "regex",
+    data: JSON.stringify({ pattern: "ls\\s+-[^\\s]*[lh][^\\s]*[lh]", flags: "i" }),
+    points: 15, diff: "easy"
+  },
+  {
+    week: 1, num: 26,
+    title: "Variable d'environnement PWD",
+    title_en: "PWD environment variable",
+    desc: "Affichez le répertoire courant avec echo $PWD",
+    desc_en: "Display current directory with echo $PWD",
+    instructions: "<p>La variable <code>$PWD</code> contient le chemin du répertoire actuel.</p><p>Utilisez <code>echo $PWD</code></p>",
+    instructions_en: "<p>The <code>$PWD</code> variable contains the current directory path.</p><p>Use <code>echo $PWD</code></p>",
+    hints: "$ permet d'accéder aux variables",
+    hints_en: "$ allows accessing variables",
+    type: "regex",
+    data: JSON.stringify({ pattern: "echo\\s+\\$PWD", flags: "i" }),
+    points: 20, diff: "medium"
+  },
+  {
+    week: 1, num: 27,
+    title: "Lister seulement les répertoires",
+    title_en: "List only directories",
+    desc: "Listez uniquement les répertoires avec ls -d */",
+    desc_en: "List only directories with ls -d */",
+    instructions: "<p>La combinaison <code>ls -d */</code> liste seulement les répertoires.</p><p>Le <code>*/</code> est un pattern pour les répertoires.</p>",
+    instructions_en: "<p>The combination <code>ls -d */</code> lists only directories.</p><p>The <code>*/</code> is a pattern for directories.</p>",
+    hints: "-d empêche la descente dans les répertoires",
+    hints_en: "-d prevents descending into directories",
+    type: "regex",
+    data: JSON.stringify({ pattern: "ls\\s+-d\\s+\\*/", flags: "i" }),
+    points: 20, diff: "medium"
+  },
+  {
+    week: 1, num: 28,
+    title: "mkdir en mode verbeux",
+    title_en: "mkdir in verbose mode",
+    desc: "Créez 'logs' en mode verbeux avec mkdir -v",
+    desc_en: "Create 'logs' in verbose mode with mkdir -v",
+    instructions: "<p>L'option <code>-v</code> (verbose) affiche ce qui est créé.</p><p>Utilisez <code>mkdir -v logs</code></p>",
+    instructions_en: "<p>The <code>-v</code> option (verbose) shows what is created.</p><p>Use <code>mkdir -v logs</code></p>",
+    hints: "-v pour verbose (bavard)",
+    hints_en: "-v for verbose",
+    type: "regex",
+    data: JSON.stringify({ pattern: "mkdir\\s+-v\\s+logs", flags: "i" }),
+    points: 15, diff: "easy"
+  },
+  {
+    week: 1, num: 29,
+    title: "Echo avec redirection",
+    title_en: "Echo with redirection",
+    desc: "Créez fichier.txt contenant 'Hello' avec echo",
+    desc_en: "Create fichier.txt containing 'Hello' with echo",
+    instructions: "<p>Utilisez <code>echo \"Hello\" > fichier.txt</code></p><p>Le <code>></code> redirige vers un fichier.</p>",
+    instructions_en: "<p>Use <code>echo \"Hello\" > fichier.txt</code></p><p>The <code>></code> redirects to a file.</p>",
+    hints: "> crée ou écrase le fichier",
+    hints_en: "> creates or overwrites the file",
+    type: "regex",
+    data: JSON.stringify({ pattern: "echo.*>.*fichier\\.txt", flags: "i" }),
+    points: 20, diff: "medium"
+  },
+  {
+    week: 1, num: 30,
+    title: "Créer structure complexe",
+    title_en: "Create complex structure",
+    desc: "Créez project/src/main en une commande",
+    desc_en: "Create project/src/main in one command",
+    instructions: "<p>Utilisez <code>mkdir -p project/src/main</code></p><p>L'option <code>-p</code> crée tous les répertoires parents nécessaires.</p>",
+    instructions_en: "<p>Use <code>mkdir -p project/src/main</code></p><p>The <code>-p</code> option creates all necessary parent directories.</p>",
+    hints: "-p crée l'arborescence complète",
+    hints_en: "-p creates complete tree",
+    type: "regex",
+    data: JSON.stringify({ pattern: "mkdir\\s+-p\\s+project/src/main", flags: "i" }),
+    points: 15, diff: "easy"
+  },
+];
+
+console.log(`✅ Semaine 1: ${week1NewExercises.length} nouveaux exercices définis`);
+
+// Fonction pour insérer les exercices
+function insertExercises(exercises, callback) {
+  const stmt = db.prepare(`
+    INSERT INTO exercises (
+      week_number, exercise_number, title, title_en,
+      description, description_en, instructions, instructions_en,
+      hints, hints_en, validation_type, validation_data,
+      points, difficulty
+    ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+  `);
+
+  let count = 0;
+  exercises.forEach(ex => {
+    stmt.run(
+      ex.week, ex.num, ex.title, ex.title_en,
+      ex.desc, ex.desc_en, ex.instructions, ex.instructions_en,
+      ex.hints, ex.hints_en, ex.type, ex.data,
+      ex.points, ex.diff,
+      (err) => {
+        if (err) {
+          console.error(`❌ Erreur Ex ${ex.week}-${ex.num}:`, err.message);
+        } else {
+          count++;
+          console.log(`   ✅ Ex ${ex.week}-${ex.num}: ${ex.title}`);
+        }
+      }
+    );
+  });
+
+  stmt.finalize(() => {
+    console.log(`\n📊 ${count}/${exercises.length} exercices insérés`);
+    if (callback) callback();
+  });
+}
+
+// Insertion Semaine 1
+console.log('\n📝 Insertion Semaine 1...');
+insertExercises(week1NewExercises, () => {
+  db.close();
+  console.log('\n✅ Terminé!');
+});

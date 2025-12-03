@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation Bash & SLURM</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/xterm@5.3.0/css/xterm.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="login-screen" class="screen">
+            <div class="login-container">
+                <div style="text-align: right; margin-bottom: 10px;">
+                    <select id="login-language-selector" onchange="setLanguage(this.value)" style="padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                    </select>
+                </div>
+                <h1 data-i18n="app.title">Formation Bash & SLURM</h1>
+                <p data-i18n="app.subtitle">Système d'apprentissage interactif pour clusters HPC</p>
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="showTab('login')" data-i18n="login.tab">Connexion</button>
+                    <button class="tab-btn" onclick="showTab('register')" data-i18n="register.tab">Inscription</button>
+                </div>
+
+                <form id="login-form" class="auth-form">
+                    <input type="text" id="login-username" placeholder="Nom d'utilisateur" data-i18n="login.username" required>
+                    <input type="password" id="login-password" placeholder="Mot de passe" data-i18n="login.password" required>
+                    <button type="submit" data-i18n="login.submit">Se connecter</button>
+                    <div id="login-error" class="error-message"></div>
+                </form>
+
+                <form id="register-form" class="auth-form" style="display: none;">
+                    <input type="text" id="register-username" placeholder="Nom d'utilisateur" data-i18n="login.username" required>
+                    <input type="email" id="register-email" placeholder="Email" data-i18n="login.email" required>
+                    <input type="password" id="register-password" placeholder="Mot de passe" data-i18n="login.password" required>
+                    <button type="submit" data-i18n="register.submit">S'inscrire</button>
+                    <div id="register-error" class="error-message"></div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Application -->
+        <div id="main-screen" class="screen" style="display: none;">
+            <header>
+                <div class="header-left">
+                    <h1 data-i18n="app.title">Formation Bash & SLURM</h1>
+                </div>
+                <div class="header-right">
+                    <select id="language-selector" onchange="setLanguage(this.value)" style="margin-right: 15px; padding: 5px; border-radius: 4px; border: 1px solid #ccc;">
+                        <option value="fr">Français</option>
+                        <option value="en">English</option>
+                    </select>
+                    <span id="username-display"></span>
+                    <button onclick="logout()" data-i18n="logout">Déconnexion</button>
+                </div>
+            </header>
+
+            <div class="main-container">
+                <!-- Sidebar -->
+                <aside class="sidebar">
+                    <div class="progress-summary">
+                        <h3 data-i18n="progress.overall">Progression globale</h3>
+                        <div id="overall-progress"></div>
+                    </div>
+
+                    <nav class="week-nav">
+                        <h3 data-i18n="weeks.title">Semaines</h3>
+                        <ul id="weeks-list"></ul>
+                    </nav>
+                </aside>
+
+                <!-- Content Area -->
+                <main class="content">
+                    <!-- Week Overview -->
+                    <div id="week-view" class="view">
+                        <h2 id="week-title"></h2>
+                        <div id="week-description"></div>
+                        <div id="week-content"></div>
+
+                        <div class="exercises-grid">
+                            <h3 data-i18n="exercises.title">Exercices</h3>
+                            <div id="exercises-list"></div>
+                        </div>
+                    </div>
+
+                    <!-- Exercise View -->
+                    <div id="exercise-view" class="view" style="display: none;">
+                        <button onclick="backToWeek()" class="back-btn" data-i18n="back.to.week">← Retour à la semaine</button>
+
+                        <div class="exercise-header">
+                            <h2 id="exercise-title"></h2>
+                            <div class="exercise-meta">
+                                <span id="exercise-difficulty" class="badge"></span>
+                                <span id="exercise-points" class="badge"></span>
+                                <span id="exercise-status" class="badge"></span>
+                            </div>
+                        </div>
+
+                        <div id="exercise-description" class="exercise-description"></div>
+                        <div id="exercise-instructions" class="exercise-instructions"></div>
+                        <div id="exercise-hints" class="exercise-hints"></div>
+
+                        <div class="terminal-container">
+                            <div class="terminal-header">
+                                <span data-i18n="terminal.interactive">Terminal interactif</span>
+                                <button onclick="resetTerminal()" class="terminal-btn" data-i18n="exercise.reset">Réinitialiser</button>
+                            </div>
+                            <div id="terminal"></div>
+                        </div>
+
+                        <div class="exercise-actions">
+                            <button onclick="validateExercise()" class="btn-primary" data-i18n="exercise.validate">Valider l'exercice</button>
+                            <button onclick="showHint()" class="btn-secondary" data-i18n="exercise.hint">Afficher un indice</button>
+                        </div>
+
+                        <div id="exercise-feedback" class="feedback"></div>
+                    </div>
+
+                    <!-- Progress Dashboard -->
+                    <div id="progress-view" class="view" style="display: none;">
+                        <h2>Tableau de progression</h2>
+                        <div id="progress-details"></div>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/xterm@5.3.0/lib/xterm.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/xterm-addon-fit@0.8.0/lib/xterm-addon-fit.js"></script>
+    <script src="/js/i18n.js"></script>
+    <script src="/js/app.js"></script>
+</body>
+</html>

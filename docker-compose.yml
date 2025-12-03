@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  # Application Node.js - Formation Bash & SLURM
+  bash-training:
+    build: .
+    container_name: bash-slurm-training
+    ports:
+      # Port exposé pour Synology Reverse Proxy
+      # Synology gérera le HTTPS, donc on expose juste le port HTTP de l'app
+      - "3000:3000"
+    volumes:
+      # Persister la base de données
+      - ./database:/app/database
+      # Persister les terminaux utilisateurs
+      - ./user_terminals:/app/user_terminals
+      # Logs applicatifs
+      - ./logs:/app/logs
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      # Secret de session - OBLIGATOIRE À CHANGER AVANT DÉPLOIEMENT
+      # Générer avec : openssl rand -base64 32
+      # Créer un fichier .env à la racine du projet avec : SESSION_SECRET=votre-secret-généré
+      - SESSION_SECRET=${SESSION_SECRET}
+      # URL de base pour l'application (HTTPS via Synology Reverse Proxy)
+      - BASE_URL=https://student-training.net.mivegec.fr
+      # Configuration pour proxy inverse Synology
+      - TRUST_PROXY=true
+      # Configuration LDAP (optionnelle)
+      - LDAP_ENABLED=${LDAP_ENABLED:-false}
+      - LDAP_URL=${LDAP_URL:-ldap://localhost:389}
+      - LDAP_BASE_DN=${LDAP_BASE_DN:-dc=example,dc=com}
+      - LDAP_BIND_DN=${LDAP_BIND_DN:-}
+      - LDAP_BIND_PASSWORD=${LDAP_BIND_PASSWORD:-}
+      - LDAP_USER_SEARCH_BASE=${LDAP_USER_SEARCH_BASE:-}
+      - LDAP_USER_SEARCH_FILTER=${LDAP_USER_SEARCH_FILTER:-(uid={{username}})}
+      - LDAP_GROUP_SEARCH_BASE=${LDAP_GROUP_SEARCH_BASE:-}
+      - LDAP_ADMIN_GROUP=${LDAP_ADMIN_GROUP:-instructors}
+      - LDAP_TIMEOUT=${LDAP_TIMEOUT:-5000}
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:3000"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    networks:
+      - training-network
+
+networks:
+  training-network:
+    driver: bridge

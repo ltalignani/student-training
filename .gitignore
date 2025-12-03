@@ -1,0 +1,32 @@
+node_modules/
+*.log
+.DS_Store
+*.db
+*.db-shm
+*.db-wal
+sessions/
+user_terminals/
+logs/
+*.swp
+*.swo
+*~
+
+# Environnement
+.env
+.env.local
+.env.production.local
+
+# Templates d'environnement à commiter
+!.env.test
+!.env.production
+
+# Nginx
+nginx/logs/
+nginx/cache/
+nginx/ssl/*.crt
+nginx/ssl/*.key
+nginx/ssl/live/
+
+# Debug
+debug-*.txt
+debug-*.log

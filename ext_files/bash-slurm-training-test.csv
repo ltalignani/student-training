@@ -1,0 +1,14 @@
+bash-slurm-training-test
+date,stream,content
+2025/12/03 06:49:43,stdout,Database tables created
+
+2025/12/03 06:49:43,stdout,Connected to SQLite database
+
+2025/12/03 06:49:43,stdout,Bash/SLURM Training Server running on http://localhost:3000
+
+2025/12/03 06:49:43,stderr,"memory, and will not scale past a single process.
+"
+2025/12/03 06:49:43,stderr,"designed for a production environment, as it will leak
+"
+2025/12/03 06:49:43,stderr,Warning: connect.session() MemoryStore is not
+

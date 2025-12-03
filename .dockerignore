@@ -1,0 +1,36 @@
+# Node modules - sera réinstallé dans le container
+node_modules
+npm-debug.log
+package-lock.json
+
+# Git
+.git
+.gitignore
+
+# Documentation
+README.md
+*.md
+!INSTALL.md
+!QUICKSTART.md
+
+# Environnement et données locales
+.env
+.DS_Store
+database/*.db
+user_terminals
+sessions
+logs
+
+# Scripts de build et debug
+build-for-synology.sh
+restart-test.sh
+debug-container.sh
+docker-compose.test.yml
+
+# Documentation
+DEPLOYMENT.md
+TROUBLESHOOTING.md
+
+# Fichiers d'environnement
+.env.test
+.env.production
