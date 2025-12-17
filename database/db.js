@@ -224,60 +224,46 @@ class Database {
     });
   }
 
-  async getAllWeeks(lang = 'fr') {
+  async getAllWeeks() {
     return new Promise((resolve, reject) => {
       this.db.all(
         'SELECT * FROM weeks WHERE is_active = 1 ORDER BY week_number',
         [],
         (err, rows) => {
           if (err) reject(err);
-          else resolve(rows.map(row => this._translateRow(row, lang)));
+          else resolve(rows);
         }
       );
     });
   }
 
-  _translateRow(row, lang) {
-    if (lang === 'en') {
-      return {
-        ...row,
-        title: row.title_en || row.title,
-        description: row.description_en || row.description,
-        content: row.content_en || row.content,
-        instructions: row.instructions_en || row.instructions,
-        hints: row.hints_en || row.hints
-      };
-    }
-    return row;
-  }
-
-  async getWeek(weekNumber, lang = 'fr') {
+  async getWeek(weekNumber) {
     return new Promise((resolve, reject) => {
       this.db.get(
         'SELECT * FROM weeks WHERE week_number = ?',
         [weekNumber],
         (err, row) => {
           if (err) reject(err);
-          else resolve(this._translateRow(row, lang));
+          else resolve(row);
         }
       );
     });
   }
 
-  async getExercisesForWeek(weekNumber, lang = 'fr') {
+  async getExercisesForWeek(weekNumber) {
     return new Promise((resolve, reject) => {
       this.db.all(
         'SELECT * FROM exercises WHERE week_number = ? ORDER BY exercise_number',
         [weekNumber],
         (err, rows) => {
           if (err) reject(err);
-          else resolve(rows.map(row => this._translateRow(row, lang)));
+          else resolve(rows);
         }
       );
     });
   }
 
-  async getExercise(exerciseId, lang = 'fr') {
+  async getExercise(exerciseId) {
     return new Promise((resolve, reject) => {
       this.db.get(
         'SELECT * FROM exercises WHERE id = ?',
@@ -288,7 +274,7 @@ class Database {
           } else {
             // Get associated files
             const files = await this.getExerciseFiles(exerciseId);
-            resolve(this._translateRow({ ...row, files }, lang));
+            resolve({ ...row, files });
           }
         }
       );
@@ -448,7 +434,7 @@ class Database {
     });
   }
 
-  async getWeekProgress(userId, weekNumber, lang = 'fr') {
+  async getWeekProgress(userId, weekNumber) {
     return new Promise((resolve, reject) => {
       this.db.all(
         `SELECT
@@ -464,7 +450,7 @@ class Database {
         [userId, weekNumber],
         (err, rows) => {
           if (err) reject(err);
-          else resolve(rows.map(row => this._translateRow(row, lang)));
+          else resolve(rows);
         }
       );
     });

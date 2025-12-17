@@ -175,8 +175,7 @@ app.get('/api/ldap/test', requireAuth, async (req, res) => {
 
 app.get('/api/weeks', requireAuth, async (req, res) => {
   try {
-    const lang = req.query.lang || 'fr';
-    const weeks = await db.getAllWeeks(lang);
+    const weeks = await db.getAllWeeks();
     res.json(weeks);
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -185,9 +184,8 @@ app.get('/api/weeks', requireAuth, async (req, res) => {
 
 app.get('/api/week/:weekNumber', requireAuth, async (req, res) => {
   try {
-    const lang = req.query.lang || 'fr';
-    const week = await db.getWeek(req.params.weekNumber, lang);
-    const exercises = await db.getExercisesForWeek(req.params.weekNumber, lang);
+    const week = await db.getWeek(req.params.weekNumber);
+    const exercises = await db.getExercisesForWeek(req.params.weekNumber);
     res.json({ ...week, exercises });
   } catch (error) {
     res.status(500).json({ error: error.message });
@@ -196,8 +194,7 @@ app.get('/api/week/:weekNumber', requireAuth, async (req, res) => {
 
 app.get('/api/exercise/:exerciseId', requireAuth, async (req, res) => {
   try {
-    const lang = req.query.lang || 'fr';
-    const exercise = await db.getExercise(req.params.exerciseId, lang);
+    const exercise = await db.getExercise(req.params.exerciseId);
 
     // Initialize required files/directories for this exercise
     const userId = req.session.userId;
@@ -248,8 +245,7 @@ app.get('/api/progress/week/:weekNumber', requireAuth, async (req, res) => {
   try {
     const userId = req.session.userId;
     const weekNumber = req.params.weekNumber;
-    const lang = req.query.lang || 'fr';
-    const progress = await db.getWeekProgress(userId, weekNumber, lang);
+    const progress = await db.getWeekProgress(userId, weekNumber);
     res.json(progress);
   } catch (error) {
     res.status(500).json({ error: error.message });
